@@ -1,0 +1,1 @@
+The permission package models Android permission.
