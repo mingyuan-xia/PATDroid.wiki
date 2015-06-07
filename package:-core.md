@@ -1,0 +1,1 @@
+The core package provides abstractions for Android classes, methods, fields, dalvik instructions and primitive Java type values.
