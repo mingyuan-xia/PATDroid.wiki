@@ -33,6 +33,11 @@ ClassInfo c = ClassInfo.findClass("java.lang.String");
 MethodInfo mprot = MethodInfo.makePrototype("concat", c, new ClassInfo[] {c}, 0);
 MethodInfo m = c.findMethodHere(mprot);
 // m.hasSameSignature(mprot) == true
+c.findMethodsHere("indexOf") // return two versions
+// int indexOf(String str)
+// int indexOf(String str, int fromIndex)
+c.findMethodHere("valueOf", c, new ClassInfo[] {ClassInfo.primitiveDouble}, Modifier.STATIC);
+// finds: static String	valueOf(double d)
 ```
 
 ### FieldInfo
