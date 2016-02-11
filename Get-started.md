@@ -1,26 +1,16 @@
-Get started with PATDroid.
-
 # Add PATDroid to the project
 Everything starts with cloning the repo
 
-## Intellij
-* Add as a submodule to your project
-
-## Eclipse
-* Import to Eclipse
-* Add this project to your project as a "project dependency"
-
-## Gradle
-* Include this project in the top-most `settings.gradle`
-* Add dependency
+* Intellij: Add as a submodule to your project
+* Eclipse: Import to Eclipse and add this project to your project as a "project dependency"
+* Gradle: Include this project in the top-most `settings.gradle` and add dependency to 'build.gradle'
 ```gradle
 dependencies {
   compile project(':PATDroid')
 }
 ```
 
-## Android
-* Add PATDroid as a module (see Gradle section)
+* Android Studio: similar to Gradle configuration
  
 # A self-explainable example
 ```java
@@ -47,6 +37,3 @@ for (Instruction ins : m[0].insns) {
     System.out.println("[" + counter + "]" + ins.toString());
 }
 ```
-
-# A Sublime plugin, with PATDroid
-Next we will present a Sublime plugin that uses PATDroid to navigate through an Android app project.
