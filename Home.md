@@ -36,7 +36,7 @@ ClassInfo.rootDetailLoader = new ReflectionClassDetailLoader();
 ZipFile apkFile = new ZipFile(new File("path/to/your/apk"));
 // load all classes, methods, fields and instructions from an apk
 // we are using smali as the underlying engine
-new SmaliClassDetailLoader(dexFile, true).loadAll();
+new SmaliClassDetailLoader(apkFile, true).loadAll();
 // get the class representation for the MainActivity class in the apk
 ClassInfo c = ClassInfo.findClass("com.example.MainActivity");
 // find all methods with the name "onCreate", most likely there is only one
@@ -44,7 +44,7 @@ MethodInfo[] m = c.findMethodsHere("onCreate");
 // print all instructions
 int counter = 0;
 for (Instruction ins : m[0].insns) {
-    System.out.println("[" + i + "]" + ins.toString());
+    System.out.println("[" + counter + "]" + ins.toString());
 }
 ```
 
