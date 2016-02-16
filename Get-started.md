@@ -37,3 +37,7 @@ for (Instruction ins : m[0].insns) {
     System.out.println("[" + counter + "]" + ins.toString());
 }
 ```
+* To execute this example, you need the `patdroid-1.0.jar` and the Android SDK stub jar file ('ReflectionClassDetailLoader`) reads the function prototypes reflectively. It is commonly located at `<android_sdk_home>/platforms/xxx.x.x/android.jar`. The following command illustrates the case:
+```
+java -cp "patdroid-1.0.jar:android.jar:your_project.jar" <your_main_class_name>
+```
