@@ -2,7 +2,7 @@
 Everything starts with cloning the repo
 
 * Intellij: Add as a submodule to your project
-* Eclipse: Import to Eclipse and add this project to your project as a "project dependency"
+* ~~Eclipse: Import to Eclipse and add this project to your project as a "project dependency"~~
 * Gradle: Include this project in the top-most `settings.gradle` and add dependency to 'build.gradle'
 ```gradle
 dependencies {
@@ -11,17 +11,26 @@ dependencies {
 ```
 
 * Android Studio: similar to Gradle configuration
- 
+
+# Retrieve framework classes
+PATDroid needs framework classes from the Android SDK. Be sure to have Android SDK and several API levels installed.
+In the terminal, use below commands to retrieve framework classes:
+```
+cd apilevels
+./gen.sh path/to/android/sdk/
+```
+The script should start converting all installed API levels and store the resulting files in the `apilevels/` folder.
+If any error occurs, please check your Android SDK installation and make sure `dx` is callable in `PATH`.
+
 # A self-explainable example
 ```java
 import patdroid.core.ClassInfo;
 import patdroid.core.MethodInfo;
-import patdroid.core.ReflectionClassDetailLoader;
 import patdroid.dalvik.Instruction;
 import patdroid.smali.SmaliClassDetailLoader;
 
-// when a class is not loaded, load it with reflection
-ClassInfo.rootDetailLoader = new ReflectionClassDetailLoader();
+// load all framework classes, choose an API level installed
+SmaliClassDetailLoader.getFrameworkClassLoader(19).loadAll();
 // pick an apk
 ZipFile apkFile = new ZipFile(new File("path/to/your/apk"));
 // load all classes, methods, fields and instructions from an apk
@@ -36,8 +45,6 @@ int counter = 0;
 for (Instruction ins : m[0].insns) {
     System.out.println("[" + counter + "]" + ins.toString());
 }
-```
-* To execute this example, you need the `patdroid-1.0.jar` and the Android SDK stub jar file ('ReflectionClassDetailLoader`) reads the function prototypes reflectively. It is commonly located at `<android_sdk_home>/platforms/xxx.x.x/android.jar`. The following command illustrates the case:
-```
-java -cp "patdroid-1.0.jar:android.jar:your_project.jar" <your_main_class_name>
-```
+
+Before running this example, make sure `android-<xx>.dex` is available under `apilevels/' folder.
+`getFrameworkClassLoader(19)` would need this file.
