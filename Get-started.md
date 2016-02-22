@@ -47,5 +47,5 @@ for (Instruction ins : m[0].insns) {
 }
 ```
 
-Before running this example, make sure `android-<xx>.dex` is available under `apilevels/' folder.
-`getFrameworkClassLoader(19)` would need this file.
+Before running this example, make sure `android-<xx>.dex` is available under `apilevels/` folder.
+`getFrameworkClassLoader(xx)` would need this file.
