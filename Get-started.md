@@ -45,6 +45,7 @@ int counter = 0;
 for (Instruction ins : m[0].insns) {
     System.out.println("[" + counter + "]" + ins.toString());
 }
+```
 
 Before running this example, make sure `android-<xx>.dex` is available under `apilevels/' folder.
 `getFrameworkClassLoader(19)` would need this file.
