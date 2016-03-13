@@ -44,6 +44,7 @@ MethodInfo[] m = c.findMethodsHere("onCreate");
 int counter = 0;
 for (Instruction ins : m[0].insns) {
     System.out.println("[" + counter + "]" + ins.toString());
+    counter++;
 }
 ```
 
